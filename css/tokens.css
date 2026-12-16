@@ -1,0 +1,67 @@
+:root {
+  /* Surfaces et couleurs de fond (fidèles à Pop-Up Bureau) */
+  --bg-canvas: #0b0d14;
+  --bg-elevated: #121622;
+  --bg-surface: rgba(20, 23, 32, 0.78);
+  --bg-card: rgba(22, 26, 39, 0.74);
+  --bg-card-hover: rgba(28, 34, 51, 0.88);
+  --bg-pill: rgba(20, 23, 32, 0.94);
+  --bg-pill-solid: #141720;
+  --bg-code: #0d1018;
+
+  /* Couleurs d'accent */
+  --accent: #4f8cff;
+  --accent-hover: #679cff;
+  --accent-soft: rgba(79, 140, 255, 0.16);
+  --accent-glow: rgba(79, 140, 255, 0.34);
+  --spotify: #1db954;
+  --spotify-soft: rgba(29, 185, 84, 0.16);
+  --warning: #f5b942;
+  --warning-soft: rgba(245, 185, 66, 0.16);
+  --danger: #ff6b7a;
+  --danger-soft: rgba(255, 107, 122, 0.16);
+  --violet: #9b7bff;
+  --violet-soft: rgba(155, 123, 255, 0.16);
+
+  /* Bordures */
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-medium: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --border-accent: rgba(79, 140, 255, 0.48);
+
+  /* Typographie */
+  --text-primary: #f4f7ff;
+  --text-secondary: #b5bfd6;
+  --text-muted: #7f8ba8;
+
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+
+  /* Tailles fluides */
+  --text-xs: 0.78rem;
+  --text-sm: 0.88rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-h1: clamp(2.15rem, 4.4vw, 3.45rem);
+  --text-h2: clamp(1.55rem, 2.7vw, 2.25rem);
+  --text-h3: 1.15rem;
+
+  /* Rayons et ombres */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 24px;
+  --radius-full: 9999px;
+
+  --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.35);
+  --shadow-pill: 0 14px 36px rgba(0, 0, 0, 0.62);
+  --shadow-glow: 0 0 0 1px rgba(79, 140, 255, 0.2), 0 12px 30px rgba(79, 140, 255, 0.18);
+
+  /* Espacements et transitions */
+  --container-max: 1180px;
+  --nav-height: 70px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+}

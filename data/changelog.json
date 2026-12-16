@@ -1,0 +1,64 @@
+{
+    "schemaVersion":  1,
+    "project":  "Pop-Up Bureau",
+    "releases":  [
+                     {
+                         "version":  "1.1.0",
+                         "date":  "2026-12-15",
+                         "channel":  "stable",
+                         "title":  "Mise à jour automatique \u0026 Widget Musique détachable",
+                         "summary":  "Évolution majeure de Pop-Up Bureau : vérification automatique des mises à jour avec validation SHA-256 et redémarrage atomique, et widget musique SMTC détachable, déplaçable librement et épinglable indépendamment de la barre.",
+                         "binarySize":  "129,5 Ko",
+                         "sha256":  "31C5EEA113C794C062DB35FE10EFB5BF054444DAC0282EB2026126386F1E14E3",
+                         "added":  [
+                                       "Vérification automatique des mises à jour au démarrage (site-meta.json du site web, GitHub Releases ou source locale via --update-url= / POPUP_BUREAU_UPDATE_URL / UpdateSourceUrl).",
+                                       "Validation d\u0027intégrité du binaire pré-téléchargé (en-tête PE MZ, taille exacte et SHA-256) avant notification.",
+                                       "Indicateur visuel « Redémarrer pour mettre à jour » dans TopBarWindow et dans le menu systray déclenchant le remplacement atomique et la relance sur l\u0027instance unique.",
+                                       "Widget musique autonome détachable sur le côté (⬈), déplaçable librement sur tout l\u0027écran, épinglable indépendamment (📌) même lorsque la barre se masque, et rattachable à la demande (↩).",
+                                       "Drapeaux CLI --version, --update-url=, --wait-pid= et --apply-update."
+                                   ],
+                         "improved":  [
+                                          "Partage d\u0027une instance MediaController unique entre TopBarWindow et MusicWidgetWindow avec rafraîchissement SMTC actif lorsque seul le widget détaché est visible.",
+                                          "Persistance JSON rétrocompatible dans config.json pour UpdateSourceUrl, MusicWidgetDetached, MusicWidgetPinned, HasMusicWidgetPosition, MusicWidgetX, MusicWidgetY et MusicWidgetExpanded.",
+                                          "Réglages dédiés dans ManageAppsDialog et le menu systray pour la source de mise à jour et le widget musique détaché."
+                                      ],
+                         "fixed":  [
+                                       "Démarrage silencieux et normal lorsque la source de mise à jour est inaccessible ou qu\u0027aucune version plus récente n\u0027est publiée.",
+                                       "Maintien de la fenêtre du widget musique dans les bornes de l\u0027écran virtuel (VirtualScreen) lors du glisser-déposer et de la restauration."
+                                   ],
+                         "technical":  [
+                                           "Ajout de src\\AppVersion.cs comme source unique de version (1.1.0) et mise à jour de app.manifest.",
+                                           "Ajout de src\\UpdateService.cs (résolution de source, téléchargement en staging, contrôle PE/taille/SHA-256 et échange atomique).",
+                                           "Ajout de src\\MusicWidgetWindow.cs et prise en charge de --version dans src\\NativeMethods.cs (AttachConsole)."
+                                       ]
+                     },
+                     {
+                         "version":  "1.0.0",
+                         "date":  "2026-12-15",
+                         "channel":  "stable",
+                         "title":  "Lancement initial — Barre flottante \u0026 Widget Média SMTC",
+                         "summary":  "Première version complète et autonome de Pop-Up Bureau pour Windows : lanceur d\u0027applications en pilule centrée en haut de l\u0027écran, widget musique universel et gestionnaire d\u0027icônes haute définition.",
+                         "binarySize":  "77,5 Ko",
+                         "sha256":  "95D4EC74DF95F5C8FD26695A65B8E4412A7CE9AD3C46AB6BC4B3B29DF9F49052",
+                         "added":  [
+                                       "Barre flottante sombre en haut au milieu de l\u0027écran avec ombre portée et animations fluides.",
+                                       "Trois modes d\u0027apparition : raccourci global Alt + Espace (ou repli Ctrl + Maj + Espace), survol tout en haut au centre et icône dans la zone de notification.",
+                                       "Widget Musique / Média Windows SMTC compatible Spotify, Edge, Chrome et VLC : mini-lecteur intégré et carte album dépliable avec grande pochette, barre de progression et sélecteur ⇄ Source.",
+                                       "Détection automatique des applications populaires (Spotify, Edge, Chrome, Discord, VS Code, Explorateur, Bloc-notes, Calculatrice) et ajout d\u0027exécutables .exe, raccourcis .lnk ou protocoles URI.",
+                                       "Extraction native des icônes haute définition, y compris pour les applications Microsoft Store / MSIX (shell:AppsFolder).",
+                                       "Mode arrière-plan activable ou désactivable, bouton épingler (📌), indicateur coloré d\u0027application active et ouverture d\u0027une nouvelle instance via Shift + clic ou menu clic droit."
+                                   ],
+                         "improved":  [
+                                          "Sauvegarde atomique de la configuration dans config.json à côté de l\u0027exécutable (ou dans AppData si le dossier est en lecture seule).",
+                                          "Prise en charge native des écrans haute densité (DPI PerMonitorV2) via app.manifest."
+                                      ],
+                         "fixed":  [
+                                       "Gestion d\u0027instance unique par Mutex Windows : relancer PopUpBureau.exe réveille proprement la barre existante au lieu d\u0027ouvrir un doublon."
+                                   ],
+                         "technical":  [
+                                           "Compilation autonome C# / WPF sans dépendance externe via build.ps1 et le compilateur .NET Framework intégré à Windows.",
+                                           "Génération programmatique de l\u0027icône multi-résolution assets\\app.ico (32x32 et 48x48)."
+                                       ]
+                     }
+                 ]
+}

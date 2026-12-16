@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pop-Up Bureau — Barre flottante Windows &amp; Widget Média SMTC</title>
+  <meta name="description" content="Site officiel de Pop-Up Bureau : barre flottante légère pour Windows (.exe autonome) avec lanceur d'applications, widget musique SMTC détachable, déplaçable et épinglable, mises à jour automatiques vérifiées par SHA-256 et changelog synchronisé.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#accueil">
+        <img src="assets/logo.svg" alt="Logo Pop-Up Bureau">
+        <span data-meta="appName">Pop-Up Bureau</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
+        <a href="#accueil" class="is-active">Aperçu</a>
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#guide">Guide</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#telechargement">Télécharger</a>
+        <a href="#cooperation">Coopération</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="badge badge-accent" data-meta="versionBadge">v1.1.0</span>
+        <a class="btn btn-primary btn-sm" href="#telechargement">Télécharger</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Ouvrir le menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Simulateur interactif -->
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-badges">
+            <span class="badge badge-accent">Version <strong data-meta="currentVersion">1.1.0</strong></span>
+            <span class="badge badge-success" data-meta="channelLabel">Canal stable</span>
+            <span class="badge">Windows 10 / 11 • <span data-meta="sizeLabel">129,5 Ko</span></span>
+          </div>
+
+          <h1 class="hero-title">
+            Vos applications et votre musique en <span class="text-gradient">haut au milieu</span>, en un clic.
+          </h1>
+
+          <p class="hero-lead" data-meta="description">
+            Une barre flottante légère pour Windows (.exe autonome) avec lanceur d'applications, widget musique SMTC détachable, déplaçable et épinglable, et mises à jour automatiques vérifiées par SHA-256.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="hero-download-btn" href="#telechargement">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Télécharger <span data-meta="fileName">PopUpBureau.exe</span></span>
+            </a>
+            <a class="btn btn-secondary" href="#changelog">Voir le changelog</a>
+            <a class="btn btn-ghost" data-meta-href="appRepo" href="https://github.com/kost84/pop-up-bureau" target="_blank" rel="noopener">Dépôt GitHub ↗</a>
+          </div>
+
+          <div class="hero-meta-strip">
+            <span><kbd>Alt</kbd> + <kbd>Espace</kbd> Raccourci global</span>
+            <span>Zéro installation (.NET intégré)</span>
+            <span>Synchronisé le <strong data-meta="syncedAtLabel">15/12/2026</strong></span>
+          </div>
+        </div>
+
+        <!-- Simulateur interactif de Pop-Up Bureau -->
+        <div class="simulator-shell reveal" id="simulator-shell" tabindex="0" aria-label="Simulateur interactif de Pop-Up Bureau">
+          <div class="simulator-toolbar">
+            <div class="sim-controls">
+              <button type="button" class="sim-btn" id="sim-toggle-bar" aria-pressed="true">
+                <kbd>Alt + Espace</kbd> Afficher / Masquer
+              </button>
+              <button type="button" class="sim-btn" id="sim-pin-btn" aria-pressed="false">
+                📌 Épingler
+              </button>
+              <button type="button" class="sim-btn" id="sim-media-btn" aria-pressed="true">
+                🎵 Widget Média
+              </button>
+              <button type="button" class="sim-btn" id="sim-detach-btn" aria-pressed="false">
+                ⬈ Détacher média
+              </button>
+              <button type="button" class="sim-btn" id="sim-bg-btn" aria-pressed="true">
+                ⚙ Arrière-plan : Actif
+              </button>
+              <button type="button" class="sim-btn" id="sim-update-btn" aria-pressed="false">
+                ↻ Simuler mise à jour
+              </button>
+            </div>
+            <span class="badge">Démo interactive fidèle à TopBarWindow</span>
+          </div>
+
+          <div class="sim-stage" id="sim-stage">
+            <button type="button" class="sim-hotzone" id="sim-hotzone" title="Survolez ou cliquez pour faire glisser la barre">
+              <span class="sim-hotzone-dot" aria-hidden="true"></span>
+              <span>Zone de survol en haut au milieu</span>
+            </button>
+
+            <div class="pill-wrapper" id="pill-wrapper">
+              <div class="desktop-pill" role="toolbar" aria-label="Barre flottante simulée">
+                <div class="pill-apps" id="pill-apps">
+                  <button type="button" class="pill-app-btn is-running" data-app="Spotify" style="--app-accent: #1DB954" title="Spotify (Shift + clic : nouvelle fenêtre)">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" fill="#1DB954"/>
+                      <path d="M7.2 9.7c3.3-1 6.9-.8 9.9.6M7.9 12.7c2.7-.8 5.6-.6 8.1.5M8.6 15.5c2-.5 4.2-.4 6 .4" stroke="#0B0D14" stroke-width="1.9" stroke-linecap="round"/>
+                    </svg>
+                    <span class="pill-app-dot"></span>
+                  </button>
+
+                  <button type="button" class="pill-app-btn is-running" data-app="Edge" style="--app-accent: #38BDF8" title="Microsoft Edge (Shift + clic : nouvelle fenêtre)">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9.5" fill="#0EA5E9"/>
+                      <path d="M5.5 13.5c1.5-3.2 4.8-5 8.5-4.3 2.5.4 4.2 2 4.5 3.6-2.4-.7-5-.3-7 .8-2.2 1.2-2.6 3.5-1.2 4.9-2.8-.6-4.7-2.6-4.8-5Z" fill="#E0F2FE"/>
+                    </svg>
+                    <span class="pill-app-dot"></span>
+                  </button>
+
+                  <button type="button" class="pill-app-btn" data-app="Discord" style="--app-accent: #5865F2" title="Discord (Shift + clic : nouvelle fenêtre)">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="16" rx="5" fill="#5865F2"/>
+                      <circle cx="9.3" cy="12" r="1.5" fill="#fff"/>
+                      <circle cx="14.7" cy="12" r="1.5" fill="#fff"/>
+                    </svg>
+                    <span class="pill-app-dot"></span>
+                  </button>
+
+                  <button type="button" class="pill-app-btn is-running" data-app="VS Code" style="--app-accent: #4F8CFF" title="VS Code (Shift + clic : nouvelle fenêtre)">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M16.8 3.5 20.5 5.3v13.4l-3.7 1.8-8.6-7.8-3.4 2.6-1.5-1.2 3.1-3.1-3.1-3.1 1.5-1.2 3.4 2.6 8.6-7.8Z" fill="#3B82F6"/>
+                    </svg>
+                    <span class="pill-app-dot"></span>
+                  </button>
+
+                  <button type="button" class="pill-app-btn" data-app="Explorateur" style="--app-accent: #F5B942" title="Explorateur Windows">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M3 7a2 2 0 0 1 2-2h4.2l1.8 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="#F5B942"/>
+                    </svg>
+                    <span class="pill-app-dot"></span>
+                  </button>
+
+                  <button type="button" class="pill-app-btn" data-app="Bloc-notes" style="--app-accent: #60A5FA" title="Bloc-notes">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="5" y="3" width="14" height="18" rx="2.5" fill="#60A5FA"/>
+                      <line x1="8.5" y1="8.5" x2="15.5" y2="8.5" stroke="#0B0D14" stroke-width="1.8" stroke-linecap="round"/>
+                      <line x1="8.5" y1="12.5" x2="15.5" y2="12.5" stroke="#0B0D14" stroke-width="1.8" stroke-linecap="round"/>
+                      <line x1="8.5" y1="16.5" x2="12.5" y2="16.5" stroke="#0B0D14" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span class="pill-app-dot"></span>
+                  </button>
+                </div>
+
+                <!-- Mini widget média -->
+                <div class="pill-media-strip" id="pill-media-strip">
+                  <button type="button" class="pill-media-info" id="pill-media-expand" title="Cliquer pour déployer la carte album">
+                    <span class="media-cover-mini" id="media-cover-mini">♪</span>
+                    <span class="media-text-mini">
+                      <span class="media-title-mini" id="media-title-mini">Midnight Horizon</span>
+                      <span class="media-artist-mini" id="media-artist-mini">Lofi Studio • Spotify</span>
+                    </span>
+                  </button>
+                  <button type="button" class="pill-util-btn" id="pill-prev-btn" aria-label="Piste précédente">⏮</button>
+                  <button type="button" class="pill-util-btn" id="pill-play-btn" aria-label="Lecture / Pause">⏸</button>
+                  <button type="button" class="pill-util-btn" id="pill-next-btn" aria-label="Piste suivante">⏭</button>
+                  <button type="button" class="pill-util-btn" id="pill-detach-btn" title="Détacher le widget musique sur le côté" aria-label="Détacher le widget musique">⬈</button>
+                </div>
+
+                <span class="pill-sep" aria-hidden="true"></span>
+
+                <button type="button" class="pill-update-btn" id="pill-update-btn" title="Mise à jour vérifiée prête — cliquer pour appliquer et redémarrer" aria-label="Redémarrer pour mettre à jour" hidden>↻ Redémarrer pour mettre à jour</button>
+                <button type="button" class="pill-util-btn" id="pill-add-btn" title="Ajouter une application">+</button>
+                <button type="button" class="pill-util-btn" id="pill-pin-btn" title="Épingler la barre" aria-pressed="false">📌</button>
+                <button type="button" class="pill-util-btn" id="pill-settings-btn" title="Réglages rapides" aria-expanded="false">⚙</button>
+                <button type="button" class="pill-util-btn is-close" id="pill-close-btn" title="Masquer ou fermer">✕</button>
+              </div>
+
+              <!-- Carte album dépliable -->
+              <div class="album-card is-collapsed" id="album-card">
+                <div class="album-cover-large" id="album-cover-large">♪</div>
+                <div class="album-meta">
+                  <div class="album-top-row">
+                    <span class="album-source" id="album-source">Spotify</span>
+                    <button type="button" class="sim-btn" id="album-switch-source">⇄ Source</button>
+                  </div>
+                  <div class="album-title" id="album-title">Midnight Horizon</div>
+                  <div class="album-artist" id="album-artist">Lofi Studio — Late Night Focus</div>
+                  <div class="album-progress">
+                    <div class="progress-track">
+                      <div class="progress-fill" id="album-progress-fill"></div>
+                    </div>
+                    <div class="progress-times">
+                      <span id="album-pos-time">01:24</span>
+                      <span id="album-dur-time">03:18</span>
+                    </div>
+                  </div>
+                  <div class="album-actions">
+                    <div class="album-transport">
+                      <button type="button" class="pill-util-btn" id="card-prev-btn" aria-label="Précédent">⏮</button>
+                      <button type="button" class="pill-util-btn is-active" id="card-play-btn" aria-label="Lecture / Pause">⏸</button>
+                      <button type="button" class="pill-util-btn" id="card-next-btn" aria-label="Suivant">⏭</button>
+                    </div>
+                    <button type="button" class="sim-btn" id="album-open-player">Ouvrir le lecteur</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Popover réglages rapide -->
+              <div class="sim-settings-popover" id="sim-settings-popover" hidden>
+                <div class="sim-setting-row">
+                  <span>Tourner en arrière-plan</span>
+                  <button type="button" class="sim-btn" id="pop-bg-toggle" aria-pressed="true">Activé</button>
+                </div>
+                <div class="sim-setting-row">
+                  <span>Widget Musique / Média</span>
+                  <button type="button" class="sim-btn" id="pop-media-toggle" aria-pressed="true">Activé</button>
+                </div>
+                <div class="sim-setting-row">
+                  <span>Détacher le widget musique</span>
+                  <button type="button" class="sim-btn" id="pop-detach-toggle" aria-pressed="false">Non</button>
+                </div>
+                <div class="sim-setting-row">
+                  <span>Épingler le widget détaché</span>
+                  <button type="button" class="sim-btn" id="pop-widget-pin-toggle" aria-pressed="false">Non</button>
+                </div>
+                <div class="sim-setting-row">
+                  <span>Épingler la barre</span>
+                  <button type="button" class="sim-btn" id="pop-pin-toggle" aria-pressed="false">Non</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Widget musique autonome détachable (MusicWidgetWindow) -->
+            <div class="sim-music-widget" id="sim-music-widget" data-widget="detached" hidden role="region" aria-label="Widget musique détaché">
+              <div class="sim-widget-header" id="sim-widget-drag" title="Glisser-déposer librement sur l'écran">
+                <span class="sim-widget-badge">♪ Widget Musique</span>
+                <div class="sim-widget-controls">
+                  <button type="button" class="pill-util-btn" id="widget-pin-btn" title="Épingler indépendamment de la barre" aria-label="Épingler le widget musique" aria-pressed="false">📌</button>
+                  <button type="button" class="pill-util-btn" id="widget-expand-btn" title="Afficher les détails de l'album" aria-label="Déplier les détails du widget" aria-expanded="false">⌄</button>
+                  <button type="button" class="pill-util-btn" id="widget-dock-btn" title="Replacer dans la barre" aria-label="Replacer dans la barre">↩</button>
+                </div>
+              </div>
+              <div class="sim-widget-main">
+                <span class="media-cover-mini sim-widget-cover" id="widget-cover">♪</span>
+                <div class="sim-widget-track">
+                  <span class="media-title-mini" id="widget-title">Midnight Horizon</span>
+                  <span class="media-artist-mini" id="widget-artist">Lofi Studio • Spotify</span>
+                </div>
+                <div class="sim-widget-transport">
+                  <button type="button" class="pill-util-btn" id="widget-prev-btn" aria-label="Piste précédente">⏮</button>
+                  <button type="button" class="pill-util-btn is-active" id="widget-play-btn" aria-label="Lecture / Pause">⏸</button>
+                  <button type="button" class="pill-util-btn" id="widget-next-btn" aria-label="Piste suivante">⏭</button>
+                </div>
+              </div>
+              <div class="sim-widget-details" id="widget-details" hidden>
+                <div class="album-top-row">
+                  <span class="album-source" id="widget-source">Spotify</span>
+                  <button type="button" class="sim-btn" id="widget-switch-source">⇄ Source</button>
+                </div>
+                <div class="album-progress">
+                  <div class="progress-track">
+                    <div class="progress-fill" id="widget-progress-fill"></div>
+                  </div>
+                  <div class="progress-times">
+                    <span id="widget-pos-time">01:24</span>
+                    <span id="widget-dur-time">03:18</span>
+                  </div>
+                </div>
+                <div class="sim-widget-footer">
+                  <span class="sim-widget-pos-label" id="widget-pos-label">Position côté droit</span>
+                  <button type="button" class="sim-btn" id="widget-open-player">Ouvrir le lecteur</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-taskbar">
+              <span class="sim-status-text" id="sim-status-text">Barre visible — cliquez sur la pochette pour déplier la carte album, ou sur une appli.</span>
+              <div class="sim-tray">
+                <button type="button" class="sim-tray-icon" id="sim-tray-btn" title="Icône zone de notification">
+                  <span>●</span> Pop-Up Bureau
+                </button>
+                <span>09:05</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fonctionnalités Bento -->
+    <section class="section" id="fonctionnalites">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Conçu pour Windows</span>
+          <h2 class="section-title">Tout ce qu'il faut, rien de superflu</h2>
+          <p class="section-subtitle">
+            Chaque détail de Pop-Up Bureau a été pensé pour rester rapide à déclencher, propre visuellement et autonome sur disque.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="feature-card is-wide reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <rect x="6" y="7" width="12" height="3.5" rx="1.75" fill="currentColor"></rect>
+              </svg>
+            </div>
+            <h3 class="feature-title">3 façons instantanées d'afficher la barre</h3>
+            <p class="feature-desc">
+              Appelez la pilule depuis n'importe quelle fenêtre avec <strong>Alt + Espace</strong> (ou le raccourci de repli <strong>Ctrl + Maj + Espace</strong>), approchez simplement la souris tout en haut au centre de l'écran, ou cliquez sur l'icône dans la zone de notification.
+            </p>
+            <div class="feature-chips">
+              <span class="chip">RegisterHotKey Win32</span>
+              <span class="chip">Survol haut au milieu</span>
+              <span class="chip">Zone de notification</span>
+              <span class="chip">Bouton 📌 épingler</span>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon is-green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="18" r="3"></circle>
+                <circle cx="19" cy="16" r="3"></circle>
+                <path d="M12 18V5l10-2v13"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Widget Musique détachable &amp; épinglable</h3>
+            <p class="feature-desc">
+              Mini-lecteur Windows SMTC intégré ou détaché sur le côté (<strong>⬈</strong>) : déplacez-le librement sur tout l'écran (position sauvegardée), épinglez-le indépendamment (<strong>📌</strong>) pour qu'il reste visible même barre masquée, ou replacez-le en un clic (<strong>↩</strong>).
+            </p>
+            <div class="feature-chips">
+              <span class="chip">Détachable ⬈</span>
+              <span class="chip">Position libre</span>
+              <span class="chip">Épinglage indépendant 📌</span>
+              <span class="chip">Multi-sources SMTC</span>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <path d="M17.5 14v7M14 17.5h7"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Logos HD &amp; applis Store / MSIX</h3>
+            <p class="feature-desc">
+              Détection automatique des applis populaires et extraction native des icônes haute résolution depuis <code>.exe</code>, <code>.lnk</code> et <code>shell:AppsFolder</code>.
+            </p>
+            <div class="feature-chips">
+              <span class="chip">MSIX / Store</span>
+              <span class="chip">Protocoles URI</span>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v18M3 12h18"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+            </div>
+            <h3 class="feature-title">Mode arrière-plan maîtrisé</h3>
+            <p class="feature-desc">
+              Actif par défaut, <code>✕</code> ou <code>Échap</code> masque proprement la barre dans le systray. Désactivez-le via <strong>⚙</strong> pour en faire une fenêtre classique.
+            </p>
+            <div class="feature-chips">
+              <span class="chip">Instance unique Mutex</span>
+              <span class="chip">Configurable à chaud</span>
+            </div>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </div>
+            <h3 class="feature-title">Exécutable portable &amp; DPI V2</h3>
+            <p class="feature-desc">
+              Un seul fichier de <strong data-meta="sizeLabel">129,5 Ko</strong> écrit en C# / WPF, net sur écrans Retina/4K grâce à <code>PerMonitorV2</code> et sauvegardé dans <code>config.json</code>.
+            </p>
+            <div class="feature-chips">
+              <span class="chip">0 dépendance</span>
+              <span class="chip">config.json</span>
+            </div>
+          </article>
+
+          <article class="feature-card is-full reveal">
+            <div class="feature-icon is-amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Mises à jour automatiques vérifiées &amp; redémarrage en un clic</h3>
+            <p class="feature-desc">
+              Vérifie automatiquement une source distante (<code>site-meta.json</code> du site web ou GitHub Releases) ou locale (<code>--update-url=</code> / <code>UpdateSourceUrl</code>), valide l'en-tête PE, la taille et l'empreinte <strong>SHA-256</strong>, puis affiche le bouton <strong>Redémarrer pour mettre à jour</strong> afin de remplacer le binaire de façon atomique et relancer l'application.
+            </p>
+            <div class="feature-chips">
+              <span class="chip">Contrôle PE + SHA-256</span>
+              <span class="chip">Source locale --update-url=</span>
+              <span class="chip">Indicateur Redémarrer pour mettre à jour</span>
+              <span class="chip">Remplacement atomique</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide & Raccourcis -->
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Prise en main</span>
+          <h2 class="section-title">Guide rapide et raccourcis</h2>
+          <p class="section-subtitle">
+            Retrouvez les gestes essentiels, le comportement des fenêtres et la commande de compilation depuis les sources C#.
+          </p>
+        </div>
+
+        <div class="tabs-shell reveal">
+          <div class="tablist" role="tablist" aria-label="Sections du guide">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-display" id="btn-tab-display">Afficher / Masquer</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-apps" id="btn-tab-apps">Personnaliser</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-media" id="btn-tab-media">Musique &amp; Média</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-updates" id="btn-tab-updates">Mises à jour</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-build" id="btn-tab-build">Compiler C#</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="tab-display" aria-labelledby="btn-tab-display">
+            <div class="guide-grid">
+              <div class="guide-block">
+                <h3>Déclencheurs d'ouverture</h3>
+                <ul class="guide-list">
+                  <li><strong>Raccourci global</strong> : appuyez sur <kbd>Alt</kbd> + <kbd>Espace</kbd> (ou <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Espace</kbd> en repli).</li>
+                  <li><strong>Survol en haut au milieu</strong> : approchez le curseur tout en haut au centre de l'écran pour faire glisser la pilule.</li>
+                  <li><strong>Zone de notification</strong> : clic gauche sur l'icône près de l'horloge Windows pour afficher/masquer, clic droit pour les options.</li>
+                </ul>
+              </div>
+              <div class="guide-block">
+                <h3>Arrière-plan &amp; Épinglage</h3>
+                <ul class="guide-list">
+                  <li><strong>Arrière-plan activé (par défaut)</strong> : <kbd>✕</kbd>, <kbd>Échap</kbd> ou le lancement d'une appli masque la barre tout en la gardant prête en mémoire.</li>
+                  <li><strong>Arrière-plan désactivé</strong> : cliquer sur <kbd>✕</kbd> ferme complètement le processus sans icône systray.</li>
+                  <li><strong>Bouton 📌</strong> : maintient la barre visible en permanence au-dessus des autres fenêtres.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="tab-apps" aria-labelledby="btn-tab-apps" hidden>
+            <div class="guide-grid">
+              <div class="guide-block">
+                <h3>Ajouter des applications</h3>
+                <ul class="guide-list">
+                  <li>Cliquez sur <strong>+</strong> ou <strong>⚙</strong> pour ajouter en un clic Spotify, Edge, Chrome, Discord, VS Code, Explorateur, Bloc-notes ou Calculatrice.</li>
+                  <li>Parcourez n'importe quel fichier <code>.exe</code> ou raccourci <code>.lnk</code>, ou saisissez un protocole URI Windows comme <code>spotify:</code>.</li>
+                </ul>
+              </div>
+              <div class="guide-block">
+                <h3>Piloter les fenêtres ouvertes</h3>
+                <ul class="guide-list">
+                  <li>Un trait coloré sous l'icône indique que l'application tourne déjà ; un clic gauche la ramène au premier plan.</li>
+                  <li>Maintenez <kbd>Shift</kbd> + clic pour forcer l'ouverture d'une nouvelle fenêtre.</li>
+                  <li>Clic droit sur une icône pour la déplacer à gauche/droite, la retirer ou lancer une nouvelle instance.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="tab-media" aria-labelledby="btn-tab-media" hidden>
+            <div class="guide-grid">
+              <div class="guide-block">
+                <h3>Mini-lecteur &amp; vue album dans la barre</h3>
+                <ul class="guide-list">
+                  <li>Récupère en direct la pochette, le titre, l'artiste et les commandes via Windows SMTC (Spotify, Edge, Chrome, VLC…).</li>
+                  <li>Commandes directes : Précédent (<code>⏮</code>), Lecture/Pause (<code>▶</code>/<code>⏸</code>) et Suivant (<code>⏭</code>), plus la vue album agrandie avec <strong>⇄ Source</strong> et <strong>Ouvrir le lecteur</strong>.</li>
+                </ul>
+              </div>
+              <div class="guide-block">
+                <h3>Widget détaché, déplaçable et épinglable</h3>
+                <ul class="guide-list">
+                  <li>Cliquez sur <strong>⬈</strong> dans le mini-lecteur pour détacher le widget musique sur le côté de l'écran (ou via la zone de notification / réglages).</li>
+                  <li>Glissez-déposez la fenêtre n'importe où à l'écran : sa position et son état sont enregistrés automatiquement dans <code>config.json</code>.</li>
+                  <li>Activez <strong>📌</strong> sur le widget détaché pour le garder visible au premier plan même lorsque la barre principale se masque, et cliquez sur <strong>↩</strong> pour le replacer dans la barre.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="tab-updates" aria-labelledby="btn-tab-updates" hidden>
+            <div class="guide-grid">
+              <div class="guide-block">
+                <h3>Vérification automatique &amp; sources</h3>
+                <ul class="guide-list">
+                  <li>Au démarrage, Pop-Up Bureau interroge la source distante (<code>site-meta.json</code> du site web ou GitHub Releases en repli).</li>
+                  <li>Priorité de source : argument CLI <code>--update-url=</code> &gt; variable <code>POPUP_BUREAU_UPDATE_URL</code> &gt; champ <code>UpdateSourceUrl</code> dans <code>config.json</code> &gt; source par défaut.</li>
+                  <li>Si aucune mise à jour n'est disponible ou si le réseau est inaccessible, l'application démarre normalement et silencieusement.</li>
+                </ul>
+              </div>
+              <div class="guide-block">
+                <h3>Intégrité SHA-256 &amp; redémarrage atomique</h3>
+                <ul class="guide-list">
+                  <li>Le nouveau binaire est pré-téléchargé puis validé (en-tête PE <code>MZ</code>, taille exacte et empreinte <strong>SHA-256</strong>) avant toute notification.</li>
+                  <li>Un indicateur visuel <strong>↻ Redémarrer pour mettre à jour</strong> apparaît alors dans la barre (et dans le menu systray).</li>
+                  <li>Un clic remplace atomiquement <code>PopUpBureau.exe</code>, libère le verrou d'instance unique et relance directement l'application à jour.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="tab-build" aria-labelledby="btn-tab-build" hidden>
+            <div class="guide-grid">
+              <div class="guide-block">
+                <h3>Compilation sans SDK externe</h3>
+                <p class="feature-desc">
+                  Pop-Up Bureau est écrit en C# / WPF et compilé avec <code>csc.exe</code> (.NET Framework 4.x intégré à Windows).
+                </p>
+                <div class="code-box">
+                  <div class="code-box-head">
+                    <span>PowerShell — dans pop-up-bureau</span>
+                    <button type="button" class="sim-btn" data-copy=".\build.ps1">Copier</button>
+                  </div>
+                  <pre><code>.\build.ps1</code></pre>
+                </div>
+              </div>
+              <div class="guide-block">
+                <h3>Résultat du build actuel</h3>
+                <ul class="guide-list">
+                  <li>Sortie : <code>dist\PopUpBureau.exe</code> (<strong data-meta="sizeLabel">129,5 Ko</strong>).</li>
+                  <li>Icône générée automatiquement dans <code>assets\app.ico</code> (32x32 + 48x48).</li>
+                  <li>Configuration enregistrée à côté de l'exécutable dans <code>config.json</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Changelog dynamique -->
+    <section class="section" id="changelog">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Historique &amp; Évolution</span>
+          <h2 class="section-title">Changelog dynamique</h2>
+          <p class="section-subtitle">
+            Alimenté directement par <code>data/changelog.json</code> et synchronisé avec le dépôt <code>pop-up-bureau</code>.
+          </p>
+        </div>
+
+        <div class="changelog-toolbar reveal">
+          <div class="changelog-search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="changelog-search" class="changelog-search" placeholder="Rechercher une version, SMTC, raccourci…" aria-label="Rechercher dans le changelog">
+          </div>
+
+          <div class="filter-pills" id="changelog-filters" role="group" aria-label="Filtrer par type de changement">
+            <button type="button" class="filter-pill is-active" data-filter="all">Tout</button>
+            <button type="button" class="filter-pill" data-filter="added">Ajouté</button>
+            <button type="button" class="filter-pill" data-filter="improved">Amélioré</button>
+            <button type="button" class="filter-pill" data-filter="fixed">Corrigé</button>
+            <button type="button" class="filter-pill" data-filter="technical">Technique</button>
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="open-composer-btn">
+            + Composer une note de version
+          </button>
+        </div>
+
+        <div class="changelog-meta-bar">
+          <span id="changelog-count">1 version affichée</span>
+          <span>Source des données : <strong id="data-source-badge">JSON</strong></span>
+        </div>
+
+        <div class="changelog-list" id="changelog-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Téléchargement & Architecture -->
+    <section class="section" id="telechargement">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Distribution &amp; Code source</span>
+          <h2 class="section-title">Télécharger et vérifier l'intégrité</h2>
+          <p class="section-subtitle">
+            Toutes les informations ci-dessous proviennent en direct de <code>data/site-meta.json</code>, mis à jour à chaque synchronisation depuis <code>pop-up-bureau</code>.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <div class="panel-card reveal">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+              <h3>Binaire autonome Windows</h3>
+              <span class="badge badge-success" data-meta="channelLabel">Canal stable</span>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span class="spec-label">Fichier</span>
+                <span class="spec-value" data-meta="fileName">PopUpBureau.exe</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Version actuelle</span>
+                <span class="spec-value" data-meta="currentVersion">1.1.0</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Taille exacte</span>
+                <span class="spec-value" data-meta="sizeDetail">129,5 Ko (132 608 octets)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Compilé le</span>
+                <span class="spec-value" data-meta="builtAtLabel">15/12/2026 21:09:50</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="spec-label">Empreinte SHA-256 vérifiée</span>
+              <div class="hash-row">
+                <code class="hash-code" data-meta="sha256">31C5EEA113C794C062DB35FE10EFB5BF054444DAC0282EB2026126386F1E14E3</code>
+                <button type="button" class="sim-btn" id="copy-sha-btn">Copier SHA-256</button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <a class="btn btn-primary" id="primary-download-link" href="https://github.com/kost84/pop-up-bureau/releases/latest" target="_blank" rel="noopener">
+                Télécharger la dernière release ↗
+              </a>
+              <a class="btn btn-secondary" data-meta-href="appRepo" href="https://github.com/kost84/pop-up-bureau" target="_blank" rel="noopener">
+                Code source C#
+              </a>
+            </div>
+
+            <div class="code-box">
+              <div class="code-box-head">
+                <span>Exemple de configuration générée (config.json)</span>
+                <button type="button" class="sim-btn" id="copy-config-sample">Copier</button>
+              </div>
+              <pre><code id="config-sample-code">{
+  "RunInBackground": true,
+  "HoverTopTrigger": true,
+  "Pinned": false,
+  "ShowMediaWidget": true,
+  "UpdateSourceUrl": "",
+  "MusicWidgetDetached": false,
+  "MusicWidgetPinned": false,
+  "HasMusicWidgetPosition": false,
+  "MusicWidgetX": 0,
+  "MusicWidgetY": 0,
+  "MusicWidgetExpanded": false,
+  "Apps": [
+    { "Name": "Spotify", "Target": "spotify:", "AccentColor": "#1DB954" }
+  ]
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="panel-card reveal">
+            <h3>Structure du projet <code>pop-up-bureau</code></h3>
+            <p class="feature-desc">
+              Architecture C# / WPF modulaire sans dépendance externe.
+            </p>
+            <div class="arch-table-wrap">
+              <table class="arch-table">
+                <thead>
+                  <tr>
+                    <th>Fichier</th>
+                    <th>Rôle</th>
+                  </tr>
+                </thead>
+                <tbody id="architecture-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coopération entre projets -->
+    <section class="section" id="cooperation">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Coopération inter-dépôts</span>
+          <h2 class="section-title">Synchroniser <code>pop-up-bureau</code> et le site en une commande</h2>
+          <p class="section-subtitle">
+            Le dépôt du logiciel et le site web coopèrent via des fichiers JSON partagés et un script PowerShell qui met à jour la version, le SHA-256 et le changelog automatiquement.
+          </p>
+        </div>
+
+        <div class="coop-flow reveal">
+          <div class="coop-step">
+            <span class="coop-step-num">1</span>
+            <h3>Compilation côté appli</h3>
+            <p class="feature-desc">
+              Dans <code>pop-up-bureau</code>, lancez <code>.\build.ps1</code> pour produire <code>dist\PopUpBureau.exe</code>.
+            </p>
+          </div>
+          <div class="coop-step">
+            <span class="coop-step-num">2</span>
+            <h3>Synchronisation JSON</h3>
+            <p class="feature-desc">
+              Exécutez <code>.\scripts\sync-from-app.ps1</code> pour lire la taille, la date et le SHA-256 du <code>.exe</code> et importer un éventuel <code>CHANGELOG.json</code>.
+            </p>
+          </div>
+          <div class="coop-step">
+            <span class="coop-step-num">3</span>
+            <h3>Site &amp; Fallback à jour</h3>
+            <p class="feature-desc">
+              Le script met à jour <code>data/site-meta.json</code>, <code>data/changelog.json</code> et régénère <code>js/fallback-data.js</code> pour le mode hors-ligne.
+            </p>
+          </div>
+        </div>
+
+        <div class="coop-commands reveal">
+          <div class="code-box">
+            <div class="code-box-head">
+              <span>Synchroniser le binaire et publier une nouvelle version</span>
+              <button type="button" class="sim-btn" data-copy='.\scripts\sync-from-app.ps1 -AddRelease -Version "1.1.0" -Title "Nouveautés" -Added "Nouvelle fonctionnalité"'>Copier</button>
+            </div>
+            <pre><code>.\scripts\sync-from-app.ps1 `
+  -AddRelease `
+  -Version "1.1.0" `
+  -Title "Nouveautés" `
+  -Added "Nouvelle fonctionnalité"</code></pre>
+          </div>
+
+          <div class="code-box">
+            <div class="code-box-head">
+              <span>Lancer le site web dynamique en local</span>
+              <button type="button" class="sim-btn" data-copy=".\scripts\start-site.ps1 -OpenBrowser">Copier</button>
+            </div>
+            <pre><code>.\scripts\start-site.ps1 -OpenBrowser</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Pop-Up Bureau</strong> — Site officiel &amp; centre de changelogs (<span data-meta="currentVersion">1.1.0</span>).
+      </div>
+      <div class="footer-links">
+        <a data-meta-href="appRepo" href="https://github.com/kost84/pop-up-bureau" target="_blank" rel="noopener">Dépôt App</a>
+        <a data-meta-href="siteRepo" href="https://github.com/kost84/web-site-bureau" target="_blank" rel="noopener">Dépôt Site</a>
+        <a href="COOPERATION.md">Protocole de coopération</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale Compositeur de note de version -->
+  <div class="modal-backdrop" id="composer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="composer-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="composer-title">Composer une note de version</h3>
+          <p class="feature-desc">Générez le bloc JSON pour <code>data/changelog.json</code> et la commande PowerShell prête à synchroniser.</p>
+        </div>
+        <button type="button" class="pill-util-btn" id="close-composer-btn" aria-label="Fermer">✕</button>
+      </div>
+
+      <form id="composer-form" class="form-grid">
+        <div class="form-field">
+          <label for="comp-version">Version</label>
+          <input id="comp-version" type="text" value="1.2.0" required>
+        </div>
+        <div class="form-field">
+          <label for="comp-channel">Canal</label>
+          <select id="comp-channel">
+            <option value="stable">stable</option>
+            <option value="beta">beta</option>
+            <option value="alpha">alpha</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="comp-date">Date</label>
+          <input id="comp-date" type="date" required>
+        </div>
+        <div class="form-field is-full">
+          <label for="comp-title">Titre de la version</label>
+          <input id="comp-title" type="text" value="Améliorations de la barre et du widget média" required>
+        </div>
+        <div class="form-field is-full">
+          <label for="comp-summary">Résumé</label>
+          <textarea id="comp-summary" placeholder="Décrivez brièvement l'objectif de cette mise à jour…">Mise à jour des interactions de la barre flottante et synchronisation avec le site.</textarea>
+        </div>
+        <div class="form-field is-full">
+          <label for="comp-added">Ajouts (1 ligne par élément)</label>
+          <textarea id="comp-added" placeholder="Ex : Support d'un nouveau raccourci clavier"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="comp-improved">Améliorations (1 ligne / élément)</label>
+          <textarea id="comp-improved"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="comp-fixed">Corrections (1 ligne / élément)</label>
+          <textarea id="comp-fixed"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="comp-technical">Technique (1 ligne / élément)</label>
+          <textarea id="comp-technical"></textarea>
+        </div>
+      </form>
+
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>Commande PowerShell générée</span>
+          <button type="button" class="sim-btn" id="copy-generated-ps">Copier commande</button>
+        </div>
+        <pre><code id="generated-ps-output"></code></pre>
+      </div>
+
+      <div class="code-box">
+        <div class="code-box-head">
+          <span>Objet JSON généré pour data/changelog.json</span>
+          <button type="button" class="sim-btn" id="copy-generated-json">Copier JSON</button>
+        </div>
+        <pre><code id="generated-json-output"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script src="js/fallback-data.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/demo-pill.js"></script>
+  <script src="js/changelog-ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
