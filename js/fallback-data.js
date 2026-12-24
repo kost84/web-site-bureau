@@ -7,15 +7,15 @@
     "appName":  "Pop-Up Bureau",
     "tagline":  "Votre barre flottante Windows, rapide, discrète et toujours à portée de main.",
     "description":  "Une barre flottante légère pour Windows (.exe autonome) avec lanceur d\u0027applications, widget musique SMTC détachable, déplaçable et épinglable, et mises à jour automatiques vérifiées par SHA-256.",
-    "currentVersion":  "1.4.0",
+    "currentVersion":  "1.4.1",
     "channel":  "stable",
     "releaseDate":  "2026-12-24",
     "binary":  {
                    "fileName":  "PopUpBureau.exe",
                    "sizeBytes":  215040,
                    "sizeLabel":  "210,0 Ko",
-                   "sha256":  "270D0C23CDBDE0F69B81EFD5CDCB12E756011C5EC89F6358524FB62D02A820F1",
-                   "builtAt":  "2026-12-24T17:43:08"
+                   "sha256":  "B21B07110CEB6DFE19C69C1C322324EFE4253E36D76A992A30F3C52E40A12280",
+                   "builtAt":  "2026-12-24T17:57:10"
                },
     "links":  {
                   "downloadUrl":  "https://github.com/kost84/pop-up-bureau/releases/latest",
@@ -83,12 +83,35 @@
                              "role":  "Génération de l\u0027icône multi-tailles et compilation C# 5 / WPF vers dist\\PopUpBureau.exe"
                          }
                      ],
-    "syncedAt":  "2026-12-24T17:43:32+01:00"
+    "syncedAt":  "2026-12-24T17:57:35+01:00"
 },
     changelog: {
     "schemaVersion":  1,
     "project":  "Pop-Up Bureau",
     "releases":  [
+                     {
+                         "version":  "1.4.1",
+                         "date":  "2026-12-24",
+                         "channel":  "stable",
+                         "title":  "Confort mode latéral \u0026 finitions Board Mails",
+                         "summary":  "Mode latéral élargi (304 px) avec retour à la ligne automatique pour éviter toute coupure des informations, poignée de déplacement plus intuitive sur le board Mails et libellé épuré dans les options.",
+                         "binarySize":  "210,0 Ko",
+                         "sha256":  "B21B07110CEB6DFE19C69C1C322324EFE4253E36D76A992A30F3C52E40A12280",
+                         "added":  [
+
+                                   ],
+                         "improved":  [
+                                          "Mode latéral (Gauche / Droite) élargi à 304 px avec retour à la ligne automatique sur les stats PC et les mini-infos.",
+                                          "Curseur de déplacement (SizeAll) sur tout l\u0027en-tête du board Mails pour le glisser librement.",
+                                          "Libellé Monitoring PC épuré dans les paramètres."
+                                      ],
+                         "fixed":  [
+
+                                   ],
+                         "technical":  [
+                                           "Version portée à 1.4.1."
+                                       ]
+                     },
                      {
                          "version":  "1.4.0",
                          "date":  "2026-12-24",

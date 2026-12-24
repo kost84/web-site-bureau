@@ -3,6 +3,29 @@
     "project":  "Pop-Up Bureau",
     "releases":  [
                      {
+                         "version":  "1.4.1",
+                         "date":  "2026-12-24",
+                         "channel":  "stable",
+                         "title":  "Confort mode latéral \u0026 finitions Board Mails",
+                         "summary":  "Mode latéral élargi (304 px) avec retour à la ligne automatique pour éviter toute coupure des informations, poignée de déplacement plus intuitive sur le board Mails et libellé épuré dans les options.",
+                         "binarySize":  "210,0 Ko",
+                         "sha256":  "B21B07110CEB6DFE19C69C1C322324EFE4253E36D76A992A30F3C52E40A12280",
+                         "added":  [
+
+                                   ],
+                         "improved":  [
+                                          "Mode latéral (Gauche / Droite) élargi à 304 px avec retour à la ligne automatique sur les stats PC et les mini-infos.",
+                                          "Curseur de déplacement (SizeAll) sur tout l\u0027en-tête du board Mails pour le glisser librement.",
+                                          "Libellé Monitoring PC épuré dans les paramètres."
+                                      ],
+                         "fixed":  [
+
+                                   ],
+                         "technical":  [
+                                           "Version portée à 1.4.1."
+                                       ]
+                     },
+                     {
                          "version":  "1.4.0",
                          "date":  "2026-12-24",
                          "channel":  "stable",
