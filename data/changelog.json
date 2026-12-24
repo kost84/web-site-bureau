@@ -3,6 +3,28 @@
     "project":  "Pop-Up Bureau",
     "releases":  [
                      {
+                         "version":  "1.3.1",
+                         "date":  "2026-12-24",
+                         "channel":  "stable",
+                         "title":  "Lecture des e-mails directement dans le board",
+                         "summary":  "Cliquer sur un e-mail dans le board affiche désormais son contenu complet directement dans Pop-Up Bureau (avec bouton Retour et raccourci Ouvrir dans Gmail).",
+                         "binarySize":  "191,5 Ko",
+                         "sha256":  "6EF2968CE8C55D370C50D621EE7AF073DD303E88FDCB971CAAAD75B357A0E5C1",
+                         "added":  [
+                                       "Lecteur d\u0027e-mails intégré dans MailBoardWindow : cliquez sur un mail pour lire son contenu directement sans ouvrir le navigateur.",
+                                       "Décodage automatique texte/HTML, Quoted-Printable et Base64 via UID FETCH IMAP."
+                                   ],
+                         "improved":  [
+
+                                      ],
+                         "fixed":  [
+
+                                   ],
+                         "technical":  [
+                                           "Ajout de FetchEmailBody dans src\\GmailImapClient.cs et du panneau de lecture dans src\\MailBoardWindow.cs (v1.3.1)."
+                                       ]
+                     },
+                     {
                          "version":  "1.3.0",
                          "date":  "2026-12-24",
                          "channel":  "stable",

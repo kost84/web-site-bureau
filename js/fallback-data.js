@@ -7,15 +7,15 @@
     "appName":  "Pop-Up Bureau",
     "tagline":  "Votre barre flottante Windows, rapide, discrète et toujours à portée de main.",
     "description":  "Une barre flottante légère pour Windows (.exe autonome) avec lanceur d\u0027applications, widget musique SMTC détachable, déplaçable et épinglable, et mises à jour automatiques vérifiées par SHA-256.",
-    "currentVersion":  "1.3.0",
+    "currentVersion":  "1.3.1",
     "channel":  "stable",
     "releaseDate":  "2026-12-24",
     "binary":  {
                    "fileName":  "PopUpBureau.exe",
-                   "sizeBytes":  190464,
-                   "sizeLabel":  "186,0 Ko",
-                   "sha256":  "109F93C7AA9F865DC6607AF490236E322555ED3929E7DF1C30DA250F661F0ECB",
-                   "builtAt":  "2026-12-24T17:17:41"
+                   "sizeBytes":  196096,
+                   "sizeLabel":  "191,5 Ko",
+                   "sha256":  "6EF2968CE8C55D370C50D621EE7AF073DD303E88FDCB971CAAAD75B357A0E5C1",
+                   "builtAt":  "2026-12-24T17:28:24"
                },
     "links":  {
                   "downloadUrl":  "https://github.com/kost84/pop-up-bureau/releases/latest",
@@ -83,12 +83,34 @@
                              "role":  "Génération de l\u0027icône multi-tailles et compilation C# 5 / WPF vers dist\\PopUpBureau.exe"
                          }
                      ],
-    "syncedAt":  "2026-12-24T17:17:57+01:00"
+    "syncedAt":  "2026-12-24T17:28:39+01:00"
 },
     changelog: {
     "schemaVersion":  1,
     "project":  "Pop-Up Bureau",
     "releases":  [
+                     {
+                         "version":  "1.3.1",
+                         "date":  "2026-12-24",
+                         "channel":  "stable",
+                         "title":  "Lecture des e-mails directement dans le board",
+                         "summary":  "Cliquer sur un e-mail dans le board affiche désormais son contenu complet directement dans Pop-Up Bureau (avec bouton Retour et raccourci Ouvrir dans Gmail).",
+                         "binarySize":  "191,5 Ko",
+                         "sha256":  "6EF2968CE8C55D370C50D621EE7AF073DD303E88FDCB971CAAAD75B357A0E5C1",
+                         "added":  [
+                                       "Lecteur d\u0027e-mails intégré dans MailBoardWindow : cliquez sur un mail pour lire son contenu directement sans ouvrir le navigateur.",
+                                       "Décodage automatique texte/HTML, Quoted-Printable et Base64 via UID FETCH IMAP."
+                                   ],
+                         "improved":  [
+
+                                      ],
+                         "fixed":  [
+
+                                   ],
+                         "technical":  [
+                                           "Ajout de FetchEmailBody dans src\\GmailImapClient.cs et du panneau de lecture dans src\\MailBoardWindow.cs (v1.3.1)."
+                                       ]
+                     },
                      {
                          "version":  "1.3.0",
                          "date":  "2026-12-24",
