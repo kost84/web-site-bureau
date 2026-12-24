@@ -7,15 +7,15 @@
     "appName":  "Pop-Up Bureau",
     "tagline":  "Votre barre flottante Windows, rapide, discrète et toujours à portée de main.",
     "description":  "Une barre flottante légère pour Windows (.exe autonome) avec lanceur d\u0027applications, widget musique SMTC détachable, déplaçable et épinglable, et mises à jour automatiques vérifiées par SHA-256.",
-    "currentVersion":  "1.2.0",
+    "currentVersion":  "1.2.1",
     "channel":  "stable",
     "releaseDate":  "2026-12-24",
     "binary":  {
                    "fileName":  "PopUpBureau.exe",
-                   "sizeBytes":  167936,
-                   "sizeLabel":  "164,0 Ko",
-                   "sha256":  "217B0225ABA66C120F27194EF4FB1DA6E1FDCCECC2BE64FAA72ACE21B61168B4",
-                   "builtAt":  "2026-12-24T11:26:00"
+                   "sizeBytes":  171520,
+                   "sizeLabel":  "167,5 Ko",
+                   "sha256":  "E0CA1884A8FB4580ADA4CE9C577E3334BEF55166FEDAE9648EEAEE8D8624063F",
+                   "builtAt":  "2026-12-24T15:04:38"
                },
     "links":  {
                   "downloadUrl":  "https://github.com/kost84/pop-up-bureau/releases/latest",
@@ -83,12 +83,34 @@
                              "role":  "Génération de l\u0027icône multi-tailles et compilation C# 5 / WPF vers dist\\PopUpBureau.exe"
                          }
                      ],
-    "syncedAt":  "2026-12-24T11:26:38+01:00"
+    "syncedAt":  "2026-12-24T15:04:53+01:00"
 },
     changelog: {
     "schemaVersion":  1,
     "project":  "Pop-Up Bureau",
     "releases":  [
+                     {
+                         "version":  "1.2.1",
+                         "date":  "2026-12-24",
+                         "channel":  "stable",
+                         "title":  "Options modulaires à onglets, mode latéral 2 colonnes \u0026 déclenchement indépendant",
+                         "summary":  "Refonte complète de la fenêtre de configuration avec onglets en haut et toggle switches modernes, panneau latéral compact en grille 2 colonnes (Gauche/Droite), et possibilité d\u0027activer ou désactiver indépendamment le survol et le raccourci clavier.",
+                         "binarySize":  "167,5 Ko",
+                         "sha256":  "E0CA1884A8FB4580ADA4CE9C577E3334BEF55166FEDAE9648EEAEE8D8624063F",
+                         "added":  [
+                                       "Interrupteur indépendant pour activer ou désactiver le raccourci clavier global (EnableGlobalHotkey), permettant d\u0027utiliser uniquement le survol, uniquement le raccourci clavier, ou les deux.",
+                                       "Nouvelle interface des paramètres avec onglets en haut (Comportement, Applications, Apparence, À propos), toggle switches modernes et pied de page fixe."
+                                   ],
+                         "improved":  [
+                                          "Refonte du mode latéral (Gauche / Droite) en panneau compact (264 px) avec grille d\u0027applications à 2 colonnes, lecteur média bien cadré et boutons utilitaires alignés en bas."
+                                      ],
+                         "fixed":  [
+
+                                   ],
+                         "technical":  [
+                                           "Version portée à 1.2.1 dans src\\AppVersion.cs et persistance de EnableGlobalHotkey dans config.json."
+                                       ]
+                     },
                      {
                          "version":  "1.2.0",
                          "date":  "2026-12-24",
