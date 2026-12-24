@@ -7,15 +7,15 @@
     "appName":  "Pop-Up Bureau",
     "tagline":  "Votre barre flottante Windows, rapide, discrète et toujours à portée de main.",
     "description":  "Une barre flottante légère pour Windows (.exe autonome) avec lanceur d\u0027applications, widget musique SMTC détachable, déplaçable et épinglable, et mises à jour automatiques vérifiées par SHA-256.",
-    "currentVersion":  "1.2.1",
+    "currentVersion":  "1.3.0",
     "channel":  "stable",
     "releaseDate":  "2026-12-24",
     "binary":  {
                    "fileName":  "PopUpBureau.exe",
-                   "sizeBytes":  171520,
-                   "sizeLabel":  "167,5 Ko",
-                   "sha256":  "E0CA1884A8FB4580ADA4CE9C577E3334BEF55166FEDAE9648EEAEE8D8624063F",
-                   "builtAt":  "2026-12-24T15:04:38"
+                   "sizeBytes":  190464,
+                   "sizeLabel":  "186,0 Ko",
+                   "sha256":  "109F93C7AA9F865DC6607AF490236E322555ED3929E7DF1C30DA250F661F0ECB",
+                   "builtAt":  "2026-12-24T17:17:41"
                },
     "links":  {
                   "downloadUrl":  "https://github.com/kost84/pop-up-bureau/releases/latest",
@@ -83,12 +83,35 @@
                              "role":  "Génération de l\u0027icône multi-tailles et compilation C# 5 / WPF vers dist\\PopUpBureau.exe"
                          }
                      ],
-    "syncedAt":  "2026-12-24T15:04:53+01:00"
+    "syncedAt":  "2026-12-24T17:17:57+01:00"
 },
     changelog: {
     "schemaVersion":  1,
     "project":  "Pop-Up Bureau",
     "releases":  [
+                     {
+                         "version":  "1.3.0",
+                         "date":  "2026-12-24",
+                         "channel":  "stable",
+                         "title":  "Board Mails importants (Gmail) \u0026 Grande Horloge",
+                         "summary":  "Ajout d\u0027un board latéral dédié aux e-mails importants Gmail avec grande horloge et date en français, filtrage automatique des pubs/newsletters et ouverture optionnelle au démarrage.",
+                         "binarySize":  "186,0 Ko",
+                         "sha256":  "109F93C7AA9F865DC6607AF490236E322555ED3929E7DF1C30DA250F661F0ECB",
+                         "added":  [
+                                       "Board latéral Mails importants + Grande Horloge accessible au démarrage ou via le bouton ✉ dans la barre.",
+                                       "Connexion Gmail IMAP SSL sécurisée avec chiffrement AES local du mot de passe d\u0027application et filtre anti-pubs / newsletters.",
+                                       "Nouvel onglet ✉ Mails dans les paramètres avec test de connexion intégré."
+                                   ],
+                         "improved":  [
+
+                                      ],
+                         "fixed":  [
+
+                                   ],
+                         "technical":  [
+                                           "Ajout de src\\GmailImapClient.cs et src\\MailBoardWindow.cs, version portée à 1.3.0."
+                                       ]
+                     },
                      {
                          "version":  "1.2.1",
                          "date":  "2026-12-24",

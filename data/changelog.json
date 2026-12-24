@@ -3,6 +3,29 @@
     "project":  "Pop-Up Bureau",
     "releases":  [
                      {
+                         "version":  "1.3.0",
+                         "date":  "2026-12-24",
+                         "channel":  "stable",
+                         "title":  "Board Mails importants (Gmail) \u0026 Grande Horloge",
+                         "summary":  "Ajout d\u0027un board latéral dédié aux e-mails importants Gmail avec grande horloge et date en français, filtrage automatique des pubs/newsletters et ouverture optionnelle au démarrage.",
+                         "binarySize":  "186,0 Ko",
+                         "sha256":  "109F93C7AA9F865DC6607AF490236E322555ED3929E7DF1C30DA250F661F0ECB",
+                         "added":  [
+                                       "Board latéral Mails importants + Grande Horloge accessible au démarrage ou via le bouton ✉ dans la barre.",
+                                       "Connexion Gmail IMAP SSL sécurisée avec chiffrement AES local du mot de passe d\u0027application et filtre anti-pubs / newsletters.",
+                                       "Nouvel onglet ✉ Mails dans les paramètres avec test de connexion intégré."
+                                   ],
+                         "improved":  [
+
+                                      ],
+                         "fixed":  [
+
+                                   ],
+                         "technical":  [
+                                           "Ajout de src\\GmailImapClient.cs et src\\MailBoardWindow.cs, version portée à 1.3.0."
+                                       ]
+                     },
+                     {
                          "version":  "1.2.1",
                          "date":  "2026-12-24",
                          "channel":  "stable",
