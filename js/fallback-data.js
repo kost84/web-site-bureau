@@ -7,15 +7,15 @@
     "appName":  "Pop-Up Bureau",
     "tagline":  "Votre barre flottante Windows, rapide, discrète et toujours à portée de main.",
     "description":  "Une barre flottante légère pour Windows (.exe autonome) avec lanceur d\u0027applications, widget musique SMTC détachable, déplaçable et épinglable, et mises à jour automatiques vérifiées par SHA-256.",
-    "currentVersion":  "1.1.0",
+    "currentVersion":  "1.2.0",
     "channel":  "stable",
-    "releaseDate":  "2026-12-15",
+    "releaseDate":  "2026-12-24",
     "binary":  {
                    "fileName":  "PopUpBureau.exe",
-                   "sizeBytes":  132608,
-                   "sizeLabel":  "129,5 Ko",
-                   "sha256":  "31C5EEA113C794C062DB35FE10EFB5BF054444DAC0282EB2026126386F1E14E3",
-                   "builtAt":  "2026-12-15T21:09:50"
+                   "sizeBytes":  167936,
+                   "sizeLabel":  "164,0 Ko",
+                   "sha256":  "217B0225ABA66C120F27194EF4FB1DA6E1FDCCECC2BE64FAA72ACE21B61168B4",
+                   "builtAt":  "2026-12-24T11:26:00"
                },
     "links":  {
                   "downloadUrl":  "https://github.com/kost84/pop-up-bureau/releases/latest",
@@ -83,12 +83,40 @@
                              "role":  "Génération de l\u0027icône multi-tailles et compilation C# 5 / WPF vers dist\\PopUpBureau.exe"
                          }
                      ],
-    "syncedAt":  "2026-12-15T21:10:49+01:00"
+    "syncedAt":  "2026-12-24T11:26:38+01:00"
 },
     changelog: {
     "schemaVersion":  1,
     "project":  "Pop-Up Bureau",
     "releases":  [
+                     {
+                         "version":  "1.2.0",
+                         "date":  "2026-12-24",
+                         "channel":  "stable",
+                         "title":  "Thèmes, multi-écrans, Seek média \u0026 Personnalisation avancée",
+                         "summary":  "Mise à jour majeure de personnalisation et de confort : thèmes Sombre/Clair/Acrylic, positionnement sur les 4 bords et multi-écrans, barre de progression média cliquable, raccourci clavier personnalisable, démarrage Windows, mode Ne pas déranger plein écran, mini-infos système et export/import de configuration.",
+                         "binarySize":  "164,0 Ko",
+                         "sha256":  "217B0225ABA66C120F27194EF4FB1DA6E1FDCCECC2BE64FAA72ACE21B61168B4",
+                         "added":  [
+                                       "Barre de progression média cliquable et glissable (Seek) dans la carte album et le widget détaché.",
+                                       "Thèmes Sombre, Clair et Flou Windows 11 (Acrylic) avec réglage de la taille des icônes (28 à 56 px).",
+                                       "Positionnement de la barre (Haut, Bas, Gauche, Droite) avec orientation adaptative et sélection d\u0027écran en multi-écrans.",
+                                       "Enregistreur de raccourci clavier global personnalisable dans les paramètres.",
+                                       "Option de lancement automatique au démarrage de Windows.",
+                                       "Mode « Ne pas déranger » désactivant le déclenchement au survol pendant les jeux ou vidéos en plein écran.",
+                                       "Mini-infos système optionnelles dans la barre : heure, batterie et volume/muet.",
+                                       "Export et import de la configuration (config.json) depuis les paramètres."
+                                   ],
+                         "improved":  [
+                                          "Modularisation du code source en composants dédiés (ThemeManager, MonitorHelper, HotkeyHelper, StartupManager, FullscreenDetector, SystemStatusProvider, TopBarWindow.Extensions)."
+                                      ],
+                         "fixed":  [
+
+                                   ],
+                         "technical":  [
+                                           "Version portée à 1.2.0 dans src\\AppVersion.cs et persistance JSON rétrocompatible étendue dans src\\Models.cs."
+                                       ]
+                     },
                      {
                          "version":  "1.1.0",
                          "date":  "2026-12-15",
