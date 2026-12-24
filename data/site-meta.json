@@ -3,15 +3,15 @@
     "appName":  "Pop-Up Bureau",
     "tagline":  "Votre barre flottante Windows, rapide, discrète et toujours à portée de main.",
     "description":  "Une barre flottante légère pour Windows (.exe autonome) avec lanceur d\u0027applications, widget musique SMTC détachable, déplaçable et épinglable, et mises à jour automatiques vérifiées par SHA-256.",
-    "currentVersion":  "1.3.1",
+    "currentVersion":  "1.4.0",
     "channel":  "stable",
     "releaseDate":  "2026-12-24",
     "binary":  {
                    "fileName":  "PopUpBureau.exe",
-                   "sizeBytes":  196096,
-                   "sizeLabel":  "191,5 Ko",
-                   "sha256":  "6EF2968CE8C55D370C50D621EE7AF073DD303E88FDCB971CAAAD75B357A0E5C1",
-                   "builtAt":  "2026-12-24T17:28:24"
+                   "sizeBytes":  215040,
+                   "sizeLabel":  "210,0 Ko",
+                   "sha256":  "270D0C23CDBDE0F69B81EFD5CDCB12E756011C5EC89F6358524FB62D02A820F1",
+                   "builtAt":  "2026-12-24T17:43:08"
                },
     "links":  {
                   "downloadUrl":  "https://github.com/kost84/pop-up-bureau/releases/latest",
@@ -79,5 +79,5 @@
                              "role":  "Génération de l\u0027icône multi-tailles et compilation C# 5 / WPF vers dist\\PopUpBureau.exe"
                          }
                      ],
-    "syncedAt":  "2026-12-24T17:28:39+01:00"
+    "syncedAt":  "2026-12-24T17:43:32+01:00"
 }

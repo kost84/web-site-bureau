@@ -3,6 +3,29 @@
     "project":  "Pop-Up Bureau",
     "releases":  [
                      {
+                         "version":  "1.4.0",
+                         "date":  "2026-12-24",
+                         "channel":  "stable",
+                         "title":  "Contrôle vocal hors-ligne, Monitoring PC sans admin \u0026 Board Mails déplaçable",
+                         "summary":  "Grosse mise à jour : contrôle vocal Windows hors-ligne (« Gemini », « Ouvre Spotify », « Mes mails »), monitoring PC compact et modulable sans droits administrateur (CPU, RAM, GPU °C/W, ventilateurs), board Mails librement déplaçable avec correctif d\u0027encodage des accents, et config.json déplacé proprement dans AppData.",
+                         "binarySize":  "210,0 Ko",
+                         "sha256":  "270D0C23CDBDE0F69B81EFD5CDCB12E756011C5EC89F6358524FB62D02A820F1",
+                         "added":  [
+                                       "Contrôle vocal hors-ligne via Windows Speech Recognition (activable dans ⚙ → Comportement) : dites « Gemini », « Pop-Up », « Ouvre \u003cApp\u003e », « Mes mails », « Lecture/Pause ».",
+                                       "Monitoring PC compact et modulable sans droits administrateur (CPU %, RAM %, GPU °C, Puissance GPU W, Ventilateurs RPM/%) avec vue agrandie au clic et support optionnel LibreHardwareMonitor (port 8085).",
+                                       "Board Mails librement déplaçable à la souris avec mémorisation automatique de la position."
+                                   ],
+                         "improved":  [
+                                          "Stockage propre de config.json dans %APPDATA%\\PopUpBureau\\config.json (plus de fichier config.json créé à côté de PopUpBureau.exe, avec migration automatique si un ancien fichier existe)."
+                                      ],
+                         "fixed":  [
+                                       "Décodage Quoted-Printable UTF-8 renforcé dans le lecteur de mails (accents =C3=A9 correctement affichés)."
+                                   ],
+                         "technical":  [
+                                           "Ajout de src\\HardwareMonitorProvider.cs et src\\VoiceCommandService.cs (System.Speech), version portée à 1.4.0."
+                                       ]
+                     },
+                     {
                          "version":  "1.3.1",
                          "date":  "2026-12-24",
                          "channel":  "stable",
